@@ -14,4 +14,6 @@ public interface WorkshopRepository {
 
     // servletite ja koristea
     void deleteByTitle(String title);
+
+    double calculateAverageRating(Long id);
 }

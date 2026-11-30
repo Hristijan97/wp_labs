@@ -49,7 +49,7 @@ public class WorkshopServiceImpl implements WorkshopService {
     }
 
     @Override
-    public Workshop update(Long id, String title, String category, Double price, Integer capacity, Long instructorId) {
+    public Workshop update(Long id, String title, String category, Double price, Integer capacity, Integer rating, Long instructorId) {
         validateInputs(title, category, price, capacity);
 
         Workshop workshop = workshopRepository.findById(id)
@@ -62,6 +62,13 @@ public class WorkshopServiceImpl implements WorkshopService {
         workshop.setCategory(category);
         workshop.setPrice(price);
         workshop.setCapacity(capacity);
+
+        List<Integer> oldRatings = workshop.getRatings();
+        oldRatings.add(rating);
+        workshop.setRatings(oldRatings);
+
+        workshop.setAverageRating(workshopRepository.calculateAverageRating(id));
+
         workshop.setInstructor(instructor);
 
         return workshopRepository.save(workshop);
@@ -76,6 +83,11 @@ public class WorkshopServiceImpl implements WorkshopService {
     @Override
     public void deleteByTitle(String title) {
         workshopRepository.deleteByTitle(title);
+    }
+
+    @Override
+    public double calculateAverageRating(Long id) {
+        return workshopRepository.calculateAverageRating(id);
     }
 
     private void validateInputs(String title, String category, Double price, Integer capacity) {

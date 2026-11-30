@@ -60,4 +60,19 @@ public class InMemoryWorkshopRepository implements WorkshopRepository {
     public void deleteByTitle(String title) {
         DataHolder.workshops.removeIf(workshop -> workshop.getTitle().equals(title));
     }
+
+    @Override
+    public double calculateAverageRating(Long id) {
+        Optional<Workshop> workshopOptional = findById(id);
+
+        int sum = 0;
+        if (workshopOptional.isPresent()){
+            Workshop workshop = workshopOptional.get();
+            for(int rating : workshop.getRatings()){
+                sum += rating;
+            }
+            return (sum * 1.0) / (workshop.getRatings().size());
+        }
+        return 0.0;
+    }
 }

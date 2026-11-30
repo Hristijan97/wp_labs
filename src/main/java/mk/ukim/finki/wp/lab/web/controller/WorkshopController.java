@@ -79,10 +79,11 @@ public class WorkshopController {
                                @RequestParam String category,
                                @RequestParam Double price,
                                @RequestParam Integer capacity,
+                               @RequestParam Integer rating,
                                @RequestParam Long instructorId) {
 
         try {
-            workshopService.update(workshopId, title, category, price, capacity, instructorId);
+            workshopService.update(workshopId, title, category, price, capacity, rating, instructorId);
             return "redirect:/workshops";
         } catch (IllegalArgumentException e) {
             String message = e.getMessage() == null ? "Invalid input" : e.getMessage();

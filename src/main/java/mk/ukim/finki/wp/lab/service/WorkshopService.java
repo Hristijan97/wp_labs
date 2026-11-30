@@ -9,9 +9,11 @@ public interface WorkshopService {
     List<Workshop> search(String text, Double maxPrice);
     Optional<Workshop> findById(Long id);
     Workshop create(String title, String category, Double price, Integer capacity, Long instructorId);
-    Workshop update(Long id, String title, String category, Double price, Integer capacity, Long instructorId);
+    Workshop update(Long id, String title, String category, Double price, Integer capacity, Integer rating, Long instructorId);
     void deleteById(Long id);
 
     // za servletot
     void deleteByTitle(String title);
+
+    double calculateAverageRating(Long id);
 }

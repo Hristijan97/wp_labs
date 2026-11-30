@@ -88,6 +88,7 @@
             <th>Price (MKD)</th>
             <th>Free seats</th>
             <th>Instructor</th>
+            <th>Average Rating</th>
             <th>Actions</th>
         </tr>
         <tr th:each="workshop : ${workshops}">
@@ -96,6 +97,7 @@
             <td th:text="${workshop.price}"></td>
             <td th:text="${workshop.capacity}"></td>
             <td th:text="${workshop.instructor.name + ' ' + workshop.instructor.surname}"></td>
+            <td th:text="${workshop.averageRating}"></td>
             <td>
                 <a th:href="@{'/workshops/workshop-form/' + ${workshop.id}}" class="btn btn-edit">Edit</a>
                 <form th:action="@{'/workshops/delete/' + ${workshop.id}}" method="post" style="display:inline;">

@@ -4,6 +4,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -14,6 +17,8 @@ public class Workshop {
     private double price;
     private int capacity;
     private Instructor instructor;
+    private List<Integer> ratings;
+    private double averageRating;
 
     public Workshop(String title, String category, double price, int capacity, Instructor instructor) {
         this.id = (long) (Math.random() * 1000);
@@ -22,5 +27,7 @@ public class Workshop {
         this.price = price;
         this.capacity = capacity;
         this.instructor = instructor;
+        this.ratings = new ArrayList<>();
+        this.averageRating = 0.0;
     }
 }

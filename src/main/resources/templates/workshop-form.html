@@ -47,6 +47,9 @@
                 th:selected="${workshop != null and instructor.id == workshop.instructor.id}"></option>
     </select><br/>
 
+    <label>Rating:</label>
+    <input type="number" name="rating" min="0" required><br/>
+
     <input type="submit" class="btn"
            th:value="${workshop != null} ? 'Update Workshop' : 'Add Workshop'">
 </form>
