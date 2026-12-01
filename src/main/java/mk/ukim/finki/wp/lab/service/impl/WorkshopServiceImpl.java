@@ -6,6 +6,7 @@ import mk.ukim.finki.wp.lab.repository.InstructorRepository;
 import mk.ukim.finki.wp.lab.repository.WorkshopRepository;
 import mk.ukim.finki.wp.lab.service.WorkshopService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -29,7 +30,17 @@ public class WorkshopServiceImpl implements WorkshopService {
 
     @Override
     public List<Workshop> search(String text, Double maxPrice) {
-        return workshopRepository.search(text, maxPrice);
+        return workshopRepository.findAll().stream()
+                .filter(w -> text == null || text.isBlank()
+                        || w.getTitle().toLowerCase().contains(text.toLowerCase())
+                        || w.getCategory().toLowerCase().contains(text.toLowerCase()))
+                .filter(w -> maxPrice == null || w.getPrice() <= maxPrice)
+                .toList();
+    }
+
+    @Override
+    public List<Workshop> findAllByInstructor(Long instructorId) {
+        return workshopRepository.findAllByInstructor_Id(instructorId);
     }
 
     @Override
@@ -63,11 +74,18 @@ public class WorkshopServiceImpl implements WorkshopService {
         workshop.setPrice(price);
         workshop.setCapacity(capacity);
 
-        List<Integer> oldRatings = workshop.getRatings();
-        oldRatings.add(rating);
-        workshop.setRatings(oldRatings);
+        if (rating != null) {
+            List<Integer> oldRatings = workshop.getRatings();
+            oldRatings.add(rating);
+            workshop.setRatings(oldRatings);
 
-        workshop.setAverageRating(workshopRepository.calculateAverageRating(id));
+            double avg = oldRatings.stream()
+                    .mapToInt(Integer::intValue)
+                    .average()
+                    .orElse(0.0);
+
+            workshop.setAverageRating(avg);
+        }
 
         workshop.setInstructor(instructor);
 
@@ -81,13 +99,20 @@ public class WorkshopServiceImpl implements WorkshopService {
 
     // za servletot
     @Override
+    @Transactional
     public void deleteByTitle(String title) {
         workshopRepository.deleteByTitle(title);
     }
 
     @Override
     public double calculateAverageRating(Long id) {
-        return workshopRepository.calculateAverageRating(id);
+        Workshop workshop = workshopRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Workshop not found"));
+
+        return workshop.getRatings().stream()
+                .mapToInt(Integer::intValue)
+                .average()
+                .orElse(0.0);
     }
 
     private void validateInputs(String title, String category, Double price, Integer capacity) {

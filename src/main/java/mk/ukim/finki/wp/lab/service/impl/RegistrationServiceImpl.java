@@ -6,6 +6,7 @@ import mk.ukim.finki.wp.lab.repository.RegistrationRepository;
 import mk.ukim.finki.wp.lab.repository.WorkshopRepository;
 import mk.ukim.finki.wp.lab.service.RegistrationService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class RegistrationServiceImpl implements RegistrationService {
@@ -20,6 +21,7 @@ public class RegistrationServiceImpl implements RegistrationService {
     }
 
     @Override
+    @Transactional
     public Registration register(String workshopTitle, String participantName,
                                  String participantEmail, int numberOfSeats) {
 
@@ -41,9 +43,10 @@ public class RegistrationServiceImpl implements RegistrationService {
         }
 
         workshop.setCapacity(workshop.getCapacity() - numberOfSeats);
+        workshopRepository.save(workshop);
 
         Registration registration = new Registration(
-                workshop.getTitle(),
+                workshop,
                 participantName,
                 participantEmail,
                 numberOfSeats
@@ -53,7 +56,8 @@ public class RegistrationServiceImpl implements RegistrationService {
     }
 
     @Override
+    @Transactional
     public void deleteByTitle(String title) {
-        registrationRepository.deleteByTitle(title);
+        registrationRepository.deleteByWorkshop_Title(title);
     }
 }

@@ -7,6 +7,7 @@ import java.util.Optional;
 public interface WorkshopService {
     List<Workshop> listAll();
     List<Workshop> search(String text, Double maxPrice);
+    List<Workshop> findAllByInstructor(Long instructorId);
     Optional<Workshop> findById(Long id);
     Workshop create(String title, String category, Double price, Integer capacity, Long instructorId);
     Workshop update(Long id, String title, String category, Double price, Integer capacity, Integer rating, Long instructorId);

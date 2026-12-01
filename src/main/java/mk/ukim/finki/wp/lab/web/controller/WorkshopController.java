@@ -30,6 +30,7 @@ public class WorkshopController {
     @GetMapping("/workshops")
     public String getWorkshopsPage(@RequestParam(required = false) String text,
                                    @RequestParam(required = false) Double maxPrice,
+                                   @RequestParam(required = false) Long instructorId,
                                    @RequestParam(required = false) String errorMessage,
                                    Model model) {
 
@@ -37,13 +38,17 @@ public class WorkshopController {
         Double searchPrice = (maxPrice == null) ? null : maxPrice;
 
         List<Workshop> workshops;
-        if (searchText != null || searchPrice != null) {
+        if (instructorId != null) {
+            workshops = workshopService.findAllByInstructor(instructorId);
+        } else if (searchText != null || searchPrice != null) {
             workshops = workshopService.search(searchText, searchPrice);
         } else {
             workshops = workshopService.listAll();
         }
 
         model.addAttribute("workshops", workshops);
+        model.addAttribute("instructors", instructorService.findAll());
+        model.addAttribute("selectedInstructorId", instructorId);
         model.addAttribute("errorMessage", errorMessage);
         model.addAttribute("searchText", searchText);
         model.addAttribute("maxPrice", maxPrice);
