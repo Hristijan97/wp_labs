@@ -4,6 +4,9 @@ import mk.ukim.finki.wp.lab.model.Instructor;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 @Repository
 public interface InstructorRepository extends JpaRepository<Instructor,Long> {
+    List<Instructor> findAllByNameStartingWithOrSurnameStartingWith(String name, String surname);
 }

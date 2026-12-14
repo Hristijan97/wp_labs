@@ -8,4 +8,5 @@ import java.util.Optional;
 public interface InstructorService {
     List<Instructor> findAll();
     Optional<Instructor> findById(Long id);
+    List<Instructor> findAllByNameStartingWithOrSurnameStartingWith(String name, String surname);
 }

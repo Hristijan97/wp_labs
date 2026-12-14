@@ -26,4 +26,9 @@ public class InstructorServiceImpl implements InstructorService {
     public Optional<Instructor> findById(Long id) {
         return instructorRepository.findById(id);
     }
+
+    @Override
+    public List<Instructor> findAllByNameStartingWithOrSurnameStartingWith(String name, String surname) {
+        return instructorRepository.findAllByNameStartingWithOrSurnameStartingWith(name, surname);
+    }
 }

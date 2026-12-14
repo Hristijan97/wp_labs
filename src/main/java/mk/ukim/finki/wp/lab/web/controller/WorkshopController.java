@@ -31,11 +31,13 @@ public class WorkshopController {
     public String getWorkshopsPage(@RequestParam(required = false) String text,
                                    @RequestParam(required = false) Double maxPrice,
                                    @RequestParam(required = false) Long instructorId,
+                                   @RequestParam(required = false) String instructorText,
                                    @RequestParam(required = false) String errorMessage,
                                    Model model) {
 
         String searchText = (text == null || text.isBlank()) ? null : text;
         Double searchPrice = (maxPrice == null) ? null : maxPrice;
+        String searchInstructorText = (instructorText == null || instructorText.isBlank()) ? null : text;
 
         List<Workshop> workshops;
         if (instructorId != null) {

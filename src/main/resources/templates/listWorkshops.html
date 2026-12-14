@@ -94,6 +94,13 @@
         <input type="submit" value="Filter">
     </form>
 
+    <form action="/workshops" method="GET">
+        <h2>Filter by instructor name or surname:</h2>
+        <label>Name or surname contains:</label>
+        <input type="text" name="text" th:value="${searchInstructorText}">
+        <input type="submit" value="Search">
+    </form>
+
     <h2>All Workshops</h2>
     <table>
         <tr>

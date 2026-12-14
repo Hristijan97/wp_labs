@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Instructors</title>
+    <style type="text/css">
+        body {
+            width: 900px;
+            margin: auto;
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            color: #333;
+        }
+        form {
+            margin-top: 20px;
+        }
+        .error {
+            color: red;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, td, th {
+            border: 1px solid #333;
+        }
+        th {
+            background-color: #2E86C1;
+            color: white;
+            padding: 10px;
+        }
+        td {
+            padding: 8px;
+        }
+        .btn {
+            padding: 5px 10px;
+            margin-right: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-edit {
+            background-color: #f0ad4e;
+            border: none;
+            color: white;
+        }
+        .btn-delete {
+            background-color: #d9534f;
+            border: none;
+            color: white;
+        }
+        .btn-add {
+            background-color: #5cb85c;
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Welcome to our Workshop Registration App</h1>
+</header>
+
+<main>
+    <!-- Display the errorMessage here (only if it exists), using the "error" class -->
+    <p class="error" th:if="${errorMessage != null}" th:text="${errorMessage}"></p>
+
+<!--    <a href="/workshops/workshop-form" class="btn-add">Add New Workshop</a>-->
+
+    <form action="/instructors" method="GET">
+        <h2>Search instructors:</h2>
+        <label>Name or surname contains:</label>
+        <input type="text" name="text" th:value="${searchText}">
+        <input type="submit" value="Search">
+    </form>
+
+<!--    <form action="/workshops" method="GET">-->
+<!--        <h2>Filter by instructor:</h2>-->
+<!--        <label>Instructor:</label>-->
+<!--        <select name="instructorId">-->
+<!--            <option value="">&#45;&#45; All Instructors &#45;&#45;</option>-->
+<!--            <option th:each="instructor : ${instructors}"-->
+<!--                    th:value="${instructor.id}"-->
+<!--                    th:text="${instructor.name + ' ' + instructor.surname}"-->
+<!--                    th:selected="${selectedInstructorId != null && selectedInstructorId == instructor.id}">-->
+<!--            </option>-->
+<!--        </select>-->
+<!--        <input type="submit" value="Filter">-->
+<!--    </form>-->
+
+    <h2>All Instructors</h2>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Surname</th>
+            <th>Email</th>
+            <th>Expertise</th>
+        </tr>
+        <tr th:each="instructor : ${instructors}">
+            <td th:text="${instructor.name}"></td>
+            <td th:text="${instructor.surname}"></td>
+            <td th:text="${instructor.email}"></td>
+            <td th:text="${instructor.expertise}"></td>
+        </tr>
+    </table>
+
+</main>
+</body>
+</html>
