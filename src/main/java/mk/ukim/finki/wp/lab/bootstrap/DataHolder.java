@@ -23,9 +23,9 @@ public class DataHolder {
     @PostConstruct
     public void init() {
         if (instructorRepository.count() == 0) {
-            Instructor inst1 = new Instructor("Linus", "Torvalds", "linus@example.com", "Linux & Open Source");
-            Instructor inst2 = new Instructor("Ada", "Lovelace", "ada@example.com", "Algorithms & Programming");
-            Instructor inst3 = new Instructor("Grace", "Hopper", "grace@example.com", "Compilers & Systems");
+            Instructor inst1 = new Instructor("Linus", "Torvalds", "linus.torvalds", "linus@example.com", "Linux & Open Source");
+            Instructor inst2 = new Instructor("Ada", "Lovelace", "ada.lovelace", "ada@example.com", "Algorithms & Programming");
+            Instructor inst3 = new Instructor("Grace", "Hopper", "grace.hopper", "grace@example.com", "Compilers & Systems");
             instructorRepository.saveAll(List.of(inst1,inst2,inst3));
         }
 

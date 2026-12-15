@@ -35,7 +35,8 @@ public class RegistrationController {
                     workshopTitle,
                     participantName,
                     participantEmail,
-                    numSeats
+                    numSeats,
+                    request.getRemoteUser()
             );
 
             String clientIp = request.getRemoteAddr();

@@ -28,6 +28,11 @@ public class InstructorServiceImpl implements InstructorService {
     }
 
     @Override
+    public Optional<Instructor> findByUsername(String username) {
+        return instructorRepository.findByUsername(username);
+    }
+
+    @Override
     public List<Instructor> findAllByNameStartingWithOrSurnameStartingWith(String name, String surname) {
         return instructorRepository.findAllByNameStartingWithOrSurnameStartingWith(name, surname);
     }

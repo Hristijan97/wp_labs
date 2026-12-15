@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="utf-8">
     <title>Workshop Form</title>
@@ -13,6 +14,8 @@
     </style>
 </head>
 <body>
+<div th:replace="~{fragments/header :: header}"></div>
+
 <h1 th:text="${workshop != null} ? 'Edit Workshop' : 'Add New Workshop'"></h1>
 
 <!--<form th:action="${workshop != null} ? @{/workshops/edit/{id}(id=${workshop.id})} : @{/workshops/add}"-->
@@ -40,20 +43,26 @@
            required><br/>
 
     <label>Instructor:</label>
-    <select name="instructorId" required>
+    <select sec:authorize="hasRole('ADMIN')" name="instructorId" required>
         <option th:each="instructor : ${instructors}"
                 th:value="${instructor.id}"
                 th:text="${instructor.name + ' ' + instructor.surname}"
                 th:selected="${workshop != null and instructor.id == workshop.instructor.id}"></option>
-    </select><br/>
+    </select>
 
-    <label>Rating:</label>
-    <input type="number" name="rating" min="0" required><br/>
+    <div sec:authorize="hasRole('INSTRUCTOR')" style="padding: 8px; background: #eee; margin-top: 5px;">
+        <strong th:if="${loggedInInstructor != null}"
+                th:text="${loggedInInstructor.name + ' ' + loggedInInstructor.surname}"></strong>
+    </div>
+    <br/>
+
+    <label th:if="${workshop != null}">Rating:</label>
+    <input th:if="${workshop != null}" type="number" name="rating" min="0"><br/>
 
     <input type="submit" class="btn"
            th:value="${workshop != null} ? 'Update Workshop' : 'Add Workshop'">
 </form>
 
-<a href="/workshops">Back to workshops</a>
+<a th:href="@{/workshops}">Back to workshops</a>
 </body>
 </html>

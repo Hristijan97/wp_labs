@@ -11,5 +11,6 @@ import java.util.Optional;
 public interface WorkshopRepository extends JpaRepository<Workshop, Long> {
     Optional<Workshop> findByTitle(String title);
     List<Workshop> findAllByInstructor_Id(Long instructorId);
+    List<Workshop> findAllByInstructor_Username(String username);
     void deleteByTitle(String title);
 }

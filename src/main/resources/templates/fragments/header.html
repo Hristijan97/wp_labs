@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<div th:fragment="header" style="background: #f4f4f4; padding: 10px 15px; margin-bottom: 15px; border-bottom: 1px solid #ccc; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <a th:href="@{/workshops}">All workshops</a>
+    </div>
+
+    <div>
+        <span sec:authorize="!isAuthenticated()">
+            <a th:href="@{/login}">Login</a>
+        </span>
+
+        <span sec:authorize="isAuthenticated()">
+            Logged in as: <strong sec:authentication="name"></strong>
+            (<span sec:authentication="principal.authorities"></span>)
+
+            <span sec:authorize="hasRole('USER')">
+                | <a th:href="@{/my-registrations}">My registrations</a>
+            </span>
+
+            <span sec:authorize="hasRole('INSTRUCTOR')">
+                | <a th:href="@{/my-workshops}">My workshops</a>
+            </span>
+
+            <form th:action="@{/logout}" method="post" style="display: inline; margin-left: 10px;">
+                <button type="submit">Log out</button>
+            </form>
+        </span>
+    </div>
+</div>
+</body>
+</html>

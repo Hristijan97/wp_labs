@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>My Registrations</title>
+    <style>
+        body {
+            width: 900px;
+            margin: auto;
+            font-family: Arial, sans-serif;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid #333;
+        }
+        th {
+            background-color: #2E86C1;
+            color: white;
+            padding: 10px;
+        }
+        td {
+            padding: 8px;
+        }
+        .btn-cancel {
+            background-color: #d9534f;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<h1>My Registrations</h1>
+
+<p th:if="${#lists.isEmpty(registrations)}">
+    You have no active workshop registrations.
+</p>
+
+<table th:if="${!#lists.isEmpty(registrations)}">
+    <thead>
+    <tr>
+        <th>Workshop</th>
+        <th>Instructor</th>
+        <th>Number of Seats</th>
+        <th>Total Price (MKD)</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="reg : ${registrations}">
+        <td th:text="${reg.workshop.title}"></td>
+        <td th:text="${reg.workshop.instructor.name + ' ' + reg.workshop.instructor.surname}"></td>
+        <td th:text="${reg.numberOfSeats}"></td>
+        <td th:text="${reg.workshop.price * reg.numberOfSeats}"></td>
+        <td>
+            <form th:action="@{/my-registrations/{id}/cancel(id=${reg.id})}" method="post">
+                <button type="submit" class="btn-cancel">Cancel</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p style="margin-top: 20px;"><a th:href="@{/workshops}">Back to all workshops</a></p>
+</body>
+</html>

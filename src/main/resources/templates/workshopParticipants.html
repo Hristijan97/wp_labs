@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Workshop Participants</title>
+    <style>
+        body {
+            width: 850px;
+            margin: auto;
+            font-family: Arial, sans-serif;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid #333;
+        }
+        th {
+            background-color: #2E86C1;
+            color: white;
+            padding: 10px;
+        }
+        td {
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<h1 th:text="'Participants for: ' + ${workshop.title}"></h1>
+
+<p th:if="${#lists.isEmpty(participants)}">
+    There are no registered participants for this workshop yet.
+</p>
+
+<table th:if="${!#lists.isEmpty(participants)}">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Number of Seats</th>
+        <th>Username</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="p : ${participants}">
+        <td th:text="${p.participantName}"></td>
+        <td th:text="${p.participantEmail}"></td>
+        <td th:text="${p.numberOfSeats}"></td>
+        <td th:text="${p.username}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<p style="margin-top: 20px;"><a th:href="@{/my-workshops}">Back to my workshops</a></p>
+</body>
+</html>

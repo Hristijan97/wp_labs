@@ -52,7 +52,8 @@ public class RegistrationServlet extends HttpServlet {
                     workshopTitle,
                     participantName,
                     participantEmail,
-                    numberOfSeats
+                    numberOfSeats,
+                    req.getRemoteUser()
             );
 
             String clientIp = req.getRemoteAddr();
